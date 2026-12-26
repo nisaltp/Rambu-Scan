@@ -215,11 +215,11 @@ if file is None:
         <div class="s">Empat tahap sederhana dari foto sampai hasil.</div></div>
       <div class="how">
         <div class="card"><div class="hnum">1</div><div class="htitle">Praproses</div>
-          <div class="kdesc">Gambar diseragamkan ke 400×400 piksel dan dihaluskan dengan Gaussian Blur.</div></div>
+          <div class="kdesc">Gambar diseragamkan ke 400×400 piksel lalu disaring dengan Median Filter untuk meredam noise.</div></div>
         <div class="card"><div class="hnum">2</div><div class="htitle">Segmentasi warna</div>
           <div class="kdesc">Ruang warna HSV memisahkan area kuning, merah, dan biru.</div></div>
         <div class="card"><div class="hnum">3</div><div class="htitle">Morfologi</div>
-          <div class="kdesc">Opening dengan kernel persegi 3×3 membersihkan noise kecil pada mask.</div></div>
+          <div class="kdesc">Closing persegi 5×5 menutup lubang kecil, lalu opening silang 3×3 membersihkan noise pada mask.</div></div>
         <div class="card"><div class="hnum">4</div><div class="htitle">Analisis bentuk</div>
           <div class="kdesc">Fitur kontur menentukan bentuk dan memilih kelas rambu yang paling sesuai.</div></div>
       </div>
@@ -297,9 +297,9 @@ else:
 
 langkah = [
     ("Resize", "Diseragamkan ke 400×400", ke_data_uri(resize)),
-    ("Gaussian Blur", "Mengurangi noise halus", ke_data_uri(hasil["citra_blur"])),
+    ("Median Filter", "Meredam noise bintik (ksize 3)", ke_data_uri(hasil["citra_blur"])),
     (nama_mask, "Memisahkan warna rambu", ke_data_uri(mask_berwarna(m_awal, warna_tampil), png=True)),
-    ("Morfologi", "Opening kernel persegi 3×3", ke_data_uri(mask_berwarna(m_bersih, warna_tampil), png=True)),
+    ("Morfologi", "Closing 5×5 lalu opening silang 3×3", ke_data_uri(mask_berwarna(m_bersih, warna_tampil), png=True)),
     ("Hasil deteksi", "Kontur &amp; bentuk rambu", ke_data_uri(hasil_garis)),
 ]
 kartu_langkah = ""
